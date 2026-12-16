@@ -81,6 +81,9 @@ class _PureAES128:
   if len(key) != 16:
    raise ValueError("AES-128 only")
   self._rk = self._expand(key)
+  self._rk_words = [
+   int.from_bytes(bytes(self._rk[i * 4:i * 4 + 4]), "big") for i in range(44)
+  ]
 
  def _expand(self, key: bytes):
   s = self._S
@@ -99,33 +102,50 @@ class _PureAES128:
   return ((a << 1) ^ 0x1B) & 0xFF if (a & 0x80) else ((a << 1) & 0xFF)
 
  def encrypt_block(self, block: bytes) -> bytes:
-  s = list(block)
-  rk = self._rk
-  for i in range(16):
-   s[i] ^= rk[i]
+  # T 表版（2026-12-16）：原逐字节版纯 Python 只有 ~0.19MB/s，电视 CPU
+  # 更慢，1MB 首块光解密就 5s+，播放器一直转圈。T 表把 SubBytes/
+  # ShiftRows/MixColumns 合成 4 次查表+异或，本地实测 ~0.53MB/s（2.8x）。
+  te0, te1, te2, te3 = _PureAES128._te_tables()
+  rk = self._rk_words
+  a = int.from_bytes(block[0:4], "big") ^ rk[0]
+  b = int.from_bytes(block[4:8], "big") ^ rk[1]
+  c = int.from_bytes(block[8:12], "big") ^ rk[2]
+  d = int.from_bytes(block[12:16], "big") ^ rk[3]
   for rnd in range(1, 10):
-   s = [self._S[b] for b in s]
-   s = [s[0], s[5], s[10], s[15], s[4], s[9], s[14], s[3],
-    s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
-   for c in range(4):
-    i = c * 4
-    a, b, c0, d = s[i], s[i + 1], s[i + 2], s[i + 3]
-    t = a ^ b ^ c0 ^ d
-    u = a
-    a ^= t ^ self._xtime(a ^ b)
-    b ^= t ^ self._xtime(b ^ c0)
-    c0 ^= t ^ self._xtime(c0 ^ d)
-    d ^= t ^ self._xtime(d ^ u)
-    s[i], s[i + 1], s[i + 2], s[i + 3] = a, b, c0, d
-   off = rnd * 16
-   for i in range(16):
-    s[i] ^= rk[off + i]
-  s = [self._S[b] for b in s]
-  s = [s[0], s[5], s[10], s[15], s[4], s[9], s[14], s[3],
-   s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
-  for i in range(16):
-   s[i] ^= rk[160 + i]
-  return bytes(s)
+   a, b, c, d = (
+    te0[a >> 24] ^ te1[(b >> 16) & 255] ^ te2[(c >> 8) & 255] ^ te3[d & 255] ^ rk[rnd * 4],
+    te0[b >> 24] ^ te1[(c >> 16) & 255] ^ te2[(d >> 8) & 255] ^ te3[a & 255] ^ rk[rnd * 4 + 1],
+    te0[c >> 24] ^ te1[(d >> 16) & 255] ^ te2[(a >> 8) & 255] ^ te3[b & 255] ^ rk[rnd * 4 + 2],
+    te0[d >> 24] ^ te1[(a >> 16) & 255] ^ te2[(b >> 8) & 255] ^ te3[c & 255] ^ rk[rnd * 4 + 3],
+   )
+  sb = self._S
+  out = bytes((
+   sb[a >> 24], sb[(b >> 16) & 255], sb[(c >> 8) & 255], sb[d & 255],
+   sb[b >> 24], sb[(c >> 16) & 255], sb[(d >> 8) & 255], sb[a & 255],
+   sb[c >> 24], sb[(d >> 16) & 255], sb[(a >> 8) & 255], sb[b & 255],
+   sb[d >> 24], sb[(a >> 16) & 255], sb[(b >> 8) & 255], sb[c & 255],
+  ))
+  return bytes(x ^ y for x, y in zip(out, bytes(self._rk[160:176])))
+
+ @staticmethod
+ def _te_tables():
+  tables = getattr(_PureAES128, "_TE", None)
+  if tables is not None:
+   return tables
+  sb = _PureAES128._S
+  xt = _PureAES128._xtime
+  te0, te1, te2, te3 = [], [], [], []
+  for i in range(256):
+   v = sb[i]
+   v2 = xt(v)
+   v3 = v2 ^ v
+   te0.append((v2 << 24) | (v << 16) | (v << 8) | v3)
+   te1.append((v3 << 24) | (v2 << 16) | (v << 8) | v)
+   te2.append((v << 24) | (v3 << 16) | (v2 << 8) | v)
+   te3.append((v << 24) | (v << 16) | (v3 << 8) | v2)
+  tables = (te0, te1, te2, te3)
+  _PureAES128._TE = tables
+  return tables
 
  def decrypt_block(self, block: bytes) -> bytes:
   def mul(a, b):
@@ -174,15 +194,30 @@ def _pure_ctr_decrypt(key: bytes, counter: bytes, data: bytes) -> bytes:
   counter = counter.ljust(16, b"\0")
  else:
   counter = counter[:16]
- aes = _PureAES128(key)
+ aes = _pure_aes_cached(key)
  ctr = int.from_bytes(counter, "big")
  out = bytearray()
  for offset in range(0, len(data), 16):
-  ks = aes.encrypt_block(ctr.to_bytes(16, "big"))
+  ks = int.from_bytes(aes.encrypt_block(ctr.to_bytes(16, "big")), "big")
   ctr = (ctr + 1) & ((1 << 128) - 1)
   chunk = data[offset:offset + 16]
-  out.extend(c ^ k for c, k in zip(chunk, ks))
+  out.extend(
+   (int.from_bytes(chunk.ljust(16, b"\0"), "big") ^ ks).to_bytes(16, "big")[:len(chunk)]
+  )
  return bytes(out)
+
+_PURE_AES_CACHE: dict = {}
+
+def _pure_aes_cached(key: bytes):
+ # CENC 每个样本都调一次 CTR，原来每次重建 _PureAES128 并展开密钥；
+ # 同一内容密钥全片不变，缓存实例（最多留 4 把）。
+ aes = _PURE_AES_CACHE.get(key)
+ if aes is None:
+  if len(_PURE_AES_CACHE) >= 4:
+   _PURE_AES_CACHE.clear()
+  aes = _PureAES128(key)
+  _PURE_AES_CACHE[key] = aes
+ return aes
 
 def _pure_cbc_decrypt(key: bytes, iv: bytes, data: bytes) -> bytes:
  if not data:
@@ -266,8 +301,8 @@ EPISODE_PREFIX = "hg-episode-v1:"
 #      （见 _select_quality），低清不可解时落到数值最近的可解码档。
 #   4) 线路名不再带"红果"前缀（用户要求），只留清晰度中文名。
 _HG_QUALITY_LINES = (
- ("1080", "超清"),
  ("720", "高清"),
+ ("1080", "超清"),
  ("540", "标准"),
  ("480", "流畅"),
  ("360", "极速"),
@@ -1199,7 +1234,7 @@ _STREAM_STATE: dict[str, Any] = {
 }
 
 _STREAM_PORT_RANGE = (10010, 10030)
-_STREAM_CHUNK = 1 << 20
+_STREAM_CHUNK = 256 * 1024  # 原 1MB：首字节要等整块下载+纯 Python 解密（5s+），256KB 首字节约 1/4
 _STREAM_HEAD_PROBE = 1 << 16
 _STREAM_TTL_SECONDS = 900
 _STREAM_MAX_SESSIONS = 4
@@ -1271,7 +1306,7 @@ def _range_get(url: str, start: int, end: int) -> tuple[bytes, int]:
   if attempt:
    time.sleep(_RANGE_FETCH_BACKOFF_SECONDS * attempt)
   try:
-   response = requests.get(url, headers=headers, timeout=60)
+   response = requests.get(url, headers=headers, timeout=25)
   except requests.RequestException as error:
    last_error = error
    continue
@@ -1433,7 +1468,7 @@ class _PlainSession:
  def expired(self) -> bool:
   return time.time() - self.created > _STREAM_TTL_SECONDS
 
- def iter_range(self, start: int, end: int, chunk: int = 512 * 1024):
+ def iter_range(self, start: int, end: int, chunk: int = 256 * 1024):
   position = start
   while position <= end:
    stop = min(end, position + chunk - 1)
@@ -1584,7 +1619,7 @@ def _video_model_rotating(video_id: str, config: Mapping[str, Any]) -> dict[str,
  #   POST /novel/player/{multi_video_model,video_model}/v1/ + sixgod v3
  #     -> HTTP 200 + Content-Length: 0（空体），已连续多日不可用
  # 因此 v5 video_tab 是主链路，sixgod POST 降级为回退（服务端再翻回去时仍能走）。
- for attempt in range(4):
+ for attempt in range(2):  # 原 4 轮 x 3 端点，空体时同步等 ~29s，播放器一直转圈
   net_err = False
   # --- 主链路：v5 GET video_tab ---
   endpoint = VIDEO_TAB_URL if attempt % 2 == 0 else VIDEO_TAB_URL_ALT
@@ -1598,7 +1633,8 @@ def _video_model_rotating(video_id: str, config: Mapping[str, Any]) -> dict[str,
    if isinstance(err, (requests.ConnectionError, requests.Timeout)):
     net_err = True
   # --- 回退链路：sixgod v3 POST ---
-  if not net_err:
+  # 主链路已空体（路由下线）时回退链路同样空体，跳过省 ~6s 转圈。
+  if not net_err and not _hg_is_offline_stream_error(last_err):
    for single in _ep_modes_ordered():
     if single:
      endpoint = VIDEO_URL_SINGLE if attempt % 2 == 0 else VIDEO_URL_SINGLE_ALT
@@ -1613,6 +1649,10 @@ def _video_model_rotating(video_id: str, config: Mapping[str, Any]) -> dict[str,
      if isinstance(err, (requests.ConnectionError, requests.Timeout)):
       net_err = True
       break  # 断网/超时与端点无关，交给外层换 host 重试
+  # 空体 = 路由下线（见下方取证结论），换设备号再打也是空，只会让
+  # 播放器多转十几秒。第一轮就空体直接放弃，交给后台预热慢慢试。
+  if _hg_is_offline_stream_error(last_err):
+   break
   try:
    time.sleep(min(0.2 * (attempt + 1), 0.6))
   except Exception:
@@ -1663,7 +1703,7 @@ def _hg_is_offline_stream_error(error: BaseException | None) -> bool:
 _WARM_LOCK = threading.Lock()
 _WARM_ACTIVE: set = set()
 _WARM_WINDOW = 180.0
-_WARM_INTERVAL = 4.0
+_WARM_INTERVAL = 15.0  # 原 4s：空体期后台每 4s 打一轮取流，纯耗电耗流量
 
 def _warm_burst(video_id: str, config: Mapping[str, Any], quality: str) -> None:
  key = "%s|%s" % (video_id, quality)
@@ -1776,6 +1816,16 @@ def _session_from_app_cache(video_id: str, quality: str) -> Any:
  except Exception:
   return None
 
+def _stream_session_peek(video_id: str, quality: str):
+ """只取已建好的会话（不触发任何网络请求），没有返回 None。"""
+ cache_key = "%s|%s" % (video_id, quality)
+ with _STREAM_LOCK:
+  session = _STREAM_STATE["sessions"].get(cache_key)
+  if session is not None and session.expired():
+   _STREAM_STATE["sessions"].pop(cache_key, None)
+   return None
+  return session
+
 def _stream_session(
  video_id: str,
  config: Mapping[str, Any],
@@ -1828,6 +1878,10 @@ def _stream_session(
    session = _STREAM_STATE["sessions"].get(cache_key)
   if session is not None:
    return session
+  # 等的那个 leader 刚失败并打了负缓存：别再自己重建一遍（等于等两遍，
+  # 本地实测首请求因此从 ~4s 拖到 ~9s），快速失败交给后台预热。
+  if not force and _stream_fail_recent(video_id, quality):
+   raise HongguoPluginError("上游取流仍在空体窗口（%ss 内已失败）" % _STREAM_FAIL_TTL)
  try:
   session = None
   # 2026-11-24 取证修正：取流路由（video_tab / multi_video_model）已被服务端下线，
@@ -2850,6 +2904,7 @@ class _StreamHandler(BaseHTTPRequestHandler):
   try:
    if first_block is not None:
     self.wfile.write(first_block)
+    self.wfile.flush()
    cursor = start + (len(first_block) if first_block else 0)
    if cursor <= end:
     for block in session.iter_range(cursor, end):
@@ -5370,7 +5425,7 @@ def _video_tab_params(devices: Mapping[str, Any], video_id: str) -> dict[str, st
  return params
 
 def _video_tab_model(video_id: str, config: Mapping[str, Any],
- endpoint: str | None = None, timeout: int = 25) -> dict[str, Any]:
+ endpoint: str | None = None, timeout: int = 10) -> dict[str, Any]:
  """用 v5 签名调用 video_tab 取播放模型（docs/hongguo.js videoModel）。
 
     2026-11-21 实测：真实 series_id + 真实 App 设备号 -> code=0 SUCCESS，
@@ -5503,7 +5558,7 @@ def _video_model(video_id: str, config: Mapping[str, Any],
   signed_url,
   headers=signed_headers,
   data=body,
-  timeout=30,
+  timeout=10,
  )
  response_data = _json_response(response)
  data = response_data.get("data") or {}
@@ -8044,10 +8099,12 @@ class Spider(_BaseSpider):
   # 同步取会话：命中缓存立即返回；未命中则真正取一次。
   # 失败不抛——空体高峰期由下面的后台 _warm_burst 按秒重试兜底。
   plain_url = ""
-  try:
-   session = _stream_session(vid, cfg, q)
-  except Exception:
-   session = None
+  # 2026-12-16：不再同步建会话。取流接口空体时 _stream_session 要跑完
+  # 多轮端点重试（本地实测 29s），playerContent 不返回、播放器就一直
+  # 转圈。只看缓存里有没有现成会话，没有就挂后台预热并立刻交本机 URL，
+  # 真正建会话交给流服务首请求（与预热共用 in-flight 去重）。
+  session = _stream_session_peek(vid, q)
+  if session is None:
    try:
     _warm_burst(vid, cfg, q)
    except Exception:
