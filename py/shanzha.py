@@ -412,3 +412,10 @@ class Spider(BaseSpider):
             did = "".join(random.choice("0123456789abcdef") for _ in range(16))
             self.setCache("ldid", did)
         return did
+
+# getCache/setCache fallback if base.spider does not provide them
+if not hasattr(Spider, 'getCache'):
+    _spider_cache = {}
+    Spider.getCache = lambda self, k: _spider_cache.get(k)
+    Spider.setCache = lambda self, k, v: _spider_cache.__setitem__(k, v)
+    Spider.delCache = lambda self, k: _spider_cache.pop(k, None)
