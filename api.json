@@ -321,17 +321,6 @@
       "ext": ""
     },
     {
-      "key": "py_奇优动漫",
-      "name": "奇优动漫[py]",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/py/奇优动漫.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 5,
-      "ext": ""
-    },
-    {
       "key": "py_粤漫动漫",
       "name": "粤漫动漫[py]",
       "type": 3,
@@ -379,15 +368,6 @@
       "api": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/py/偷乐短剧.py",
       "searchable": 1,
       "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-    {
-      "key": "py_嗨皮",
-      "name": "嗨皮影视[py]",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/py/嗨皮影视.py",
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
@@ -452,20 +432,6 @@
       "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/飞快.json"
     },
     {
-      "key": "人人影视",
-      "name": "人人影视",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/人人.json"
-    },
-    {
-      "key": "农民影视",
-      "name": "农民影视",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/农民.json"
-    },
-    {
       "key": "熊猫影视",
       "name": "熊猫影视",
       "type": 3,
@@ -508,32 +474,11 @@
       "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/喝茶.json"
     },
     {
-      "key": "策弛影视",
-      "name": "策弛影视",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/策弛.json"
-    },
-    {
-      "key": "茶杯狐影视",
-      "name": "茶杯狐影视",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/茶杯狐.json"
-    },
-    {
       "key": "瓜籽影院",
       "name": "瓜籽影院",
       "type": 3,
       "api": "csp_XBPQ",
       "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/瓜籽.json"
-    },
-    {
-      "key": "来看点播",
-      "name": "来看点播",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/s/来看.json"
     },
     {
       "key": "布卡影视",
@@ -574,19 +519,6 @@
       "api": "https://360zy.com/api.php/provide/vod/",
       "searchable": 1,
       "changeable": 1
-    },
-    {
-      "key": "豆瓣",
-      "name": "豆瓣 | 采集",
-      "type": 1,
-      "api": "https://caiji.dbzy5.com/api.php/provide/vod/",
-      "quickSearch": 1
-    },
-    {
-      "key": "创享",
-      "name": "创享 | 采集",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod/"
     },
     {
       "key": "索尼",
@@ -703,31 +635,10 @@
       "changeable": 1
     },
     {
-      "key": "旺旺",
-      "name": "旺旺 | 采集",
-      "type": 1,
-      "api": "https://api.wwzy.tv/api.php/provide/vod/",
-      "playerType": 1,
-      "searchable": 1,
-      "changeable": 1
-    },
-    {
       "key": "艾旦",
       "name": "艾旦 | 采集",
       "type": 1,
-      "ext": {
-        "proxy": "https://clun.top/proxy"
-      },
       "api": "https://www.lovedan.net/api.php/provide/vod/",
-      "quickSearch": 1,
-      "searchable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "四个圈",
-      "name": "四圈 | 采集",
-      "type": 1,
-      "api": "https://pg.fenwe078.cf/api.php/provide/vod/",
       "quickSearch": 1,
       "searchable": 1,
       "changeable": 1
@@ -736,7 +647,7 @@
       "key": "茅台",
       "name": "茅台 | 采集",
       "type": 1,
-      "api": "https://mtzy.me/api.php/provide/vod/",
+      "api": "http://mtzy.me/api.php/provide/vod/",
       "quickSearch": 1,
       "searchable": 1,
       "changeable": 1
@@ -750,17 +661,6 @@
       "name": "YYMP3[py]",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/py/yymp3.py"
-    },
-    {
-      "key": "js_KTV歌厅",
-      "name": "KTV歌厅",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/lib/drpy2.min.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0,
-      "ext": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/js/drpy2.js"
     },
     {
       "key": "直播转点播",
@@ -861,15 +761,10 @@
       "playerType": 2
     },
     {
-      "name": "wqwqwq",
-      "type": 0,
-      "url": "https://la1.wqwqwq.sbs/tv.m3u"
-    },
-    {
       "name": "YanG",
       "type": "0",
       "pass": true,
-      "url": "https://https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://epg.112114.xyz/logo/{name}.png"
     },
@@ -895,16 +790,6 @@
       "name": "gambiarras",
       "type": 0,
       "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u"
-    },
-    {
-      "name": "epg.pw All",
-      "type": 0,
-      "url": "https://m3u.002397.xyz/all.m3u"
-    },
-    {
-      "name": "iptv.org All",
-      "type": 0,
-      "url": "https://m3u.002397.xyz/o_all.m3u"
     },
     {
       "group": "redirect",
@@ -1134,26 +1019,6 @@
       }
     },
     {
-      "name": "巧计",
-      "type": 1,
-      "url": "https://zy.qiaoji8.com/xiafan.php?url=",
-      "ext": {
-        "flag": [
-          "QD4K",
-          "iyf",
-          "duanju",
-          "gzcj",
-          "GTV",
-          "GZYS",
-          "weggz",
-          "Ace"
-        ],
-        "header": {
-          "User-Agent": "okhttp/4.9.1"
-        }
-      }
-    },
-    {
       "name": "咸鱼",
       "type": 0,
       "url": "https://jx.xymp4.cc/?url=",
@@ -1314,7 +1179,5 @@
       }
     }
   ],
-  "wallpaper": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/img/0.jpg",
-  "spider": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/jar/xs.jar",
-  "logo": "https://cdn.jsdelivr.net/gh/jacktv129/clun@main/img/pg.gif"
+  "spider": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/jar/xs.jar"
 }
