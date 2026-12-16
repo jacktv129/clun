@@ -39,11 +39,179 @@ try:
 except ImportError:
     requests = None
 
+# ---- pure-python Crypto fallback (AES/ARC4/RSA/hash/padding subset) ----
+import hashlib as _hashlib
+import os as _os
+
+_SBOX = []
+_INV_SBOX = []
+def _init_sbox():
+    if _SBOX:
+        return
+    p = q = 1
+    sbox = [0] * 256
+    while True:
+        p = p ^ ((p << 1) & 0xFF) ^ (0x1B if p & 0x80 else 0)
+        q ^= (q << 1) & 0xFF; q ^= (q << 2) & 0xFF; q ^= (q << 4) & 0xFF
+        q &= 0xFF
+        if q & 0x80:
+            q ^= 0x09
+        q &= 0xFF
+        x = q
+        s = x
+        for _ in range(4):
+            x = ((x << 1) | (x >> 7)) & 0xFF
+            s ^= x
+        s ^= 0x63
+        sbox[p] = s & 0xFF
+        if p == 1:
+            break
+    sbox[0] = 0x63
+    _SBOX.extend(sbox)
+    inv = [0] * 256
+    for i, v in enumerate(sbox):
+        inv[v] = i
+    _INV_SBOX.extend(inv)
+
+def _xtime(a):
+    return ((a << 1) ^ (0x1B if a & 0x80 else 0)) & 0xFF
+
+def _gmul(a, b):
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        a = _xtime(a); b >>= 1
+    return r
+
+_RCON = [1,2,4,8,16,32,64,128,27,54,108,216,171,77,154]
+
+class _AESCore:
+    def __init__(self, key):
+        _init_sbox()
+        if len(key) not in (16, 24, 32):
+            raise ValueError('Invalid AES key length')
+        self.Nk = len(key) // 4
+        self.Nr = self.Nk + 6
+        w = [list(key[4*i:4*i+4]) for i in range(self.Nk)]
+        for i in range(self.Nk, 4 * (self.Nr + 1)):
+            t = list(w[i-1])
+            if i % self.Nk == 0:
+                t = [_SBOX[t[1]] ^ _RCON[i//self.Nk - 1], _SBOX[t[2]], _SBOX[t[3]], _SBOX[t[0]]]
+            elif self.Nk > 6 and i % self.Nk == 4:
+                t = [_SBOX[b] for b in t]
+            w.append([w[i-self.Nk][j] ^ t[j] for j in range(4)])
+        self.w = w
+    def _add_rk(self, s, rnd):
+        for c in range(4):
+            for r in range(4):
+                s[c*4+r] ^= self.w[rnd*4+c][r]
+    def encrypt_block(self, blk):
+        s = list(blk)
+        self._add_rk(s, 0)
+        for rnd in range(1, self.Nr):
+            s = [_SBOX[b] for b in s]
+            s = [s[((c+r) % 4)*4 + r] for c in range(4) for r in range(4)]
+            out = [0]*16
+            for c in range(4):
+                a = s[c*4:c*4+4]
+                out[c*4+0] = _gmul(a[0],2) ^ _gmul(a[1],3) ^ a[2] ^ a[3]
+                out[c*4+1] = a[0] ^ _gmul(a[1],2) ^ _gmul(a[2],3) ^ a[3]
+                out[c*4+2] = a[0] ^ a[1] ^ _gmul(a[2],2) ^ _gmul(a[3],3)
+                out[c*4+3] = _gmul(a[0],3) ^ a[1] ^ a[2] ^ _gmul(a[3],2)
+            s = out
+            self._add_rk(s, rnd)
+        s = [_SBOX[b] for b in s]
+        s = [s[((c+r) % 4)*4 + r] for c in range(4) for r in range(4)]
+        self._add_rk(s, self.Nr)
+        return bytes(s)
+    def decrypt_block(self, blk):
+        s = list(blk)
+        self._add_rk(s, self.Nr)
+        for rnd in range(self.Nr - 1, 0, -1):
+            s = [s[((c-r) % 4)*4 + r] for c in range(4) for r in range(4)]
+            s = [_INV_SBOX[b] for b in s]
+            self._add_rk(s, rnd)
+            out = [0]*16
+            for c in range(4):
+                a = s[c*4:c*4+4]
+                out[c*4+0] = _gmul(a[0],14) ^ _gmul(a[1],11) ^ _gmul(a[2],13) ^ _gmul(a[3],9)
+                out[c*4+1] = _gmul(a[0],9) ^ _gmul(a[1],14) ^ _gmul(a[2],11) ^ _gmul(a[3],13)
+                out[c*4+2] = _gmul(a[0],13) ^ _gmul(a[1],9) ^ _gmul(a[2],14) ^ _gmul(a[3],11)
+                out[c*4+3] = _gmul(a[0],11) ^ _gmul(a[1],13) ^ _gmul(a[2],9) ^ _gmul(a[3],14)
+            s = out
+        s = [s[((c-r) % 4)*4 + r] for c in range(4) for r in range(4)]
+        s = [_INV_SBOX[b] for b in s]
+        self._add_rk(s, 0)
+        return bytes(s)
+
+class _AESCipher:
+    def __init__(self, key, mode, iv=None, nonce=None, initial_value=None):
+        self.core = _AESCore(key); self.mode = mode
+        self.iv = iv or b'\x00'*16
+        self.nonce = nonce or b''
+        self.initial_value = initial_value
+    def encrypt(self, data):
+        return self._crypt(data, True)
+    def decrypt(self, data):
+        return self._crypt(data, False)
+    def _crypt(self, data, enc):
+        mode = self.mode
+        if mode == _AESShim.MODE_ECB:
+            fn = self.core.encrypt_block if enc else self.core.decrypt_block
+            return b''.join(fn(data[i:i+16]) for i in range(0, len(data), 16))
+        if mode == _AESShim.MODE_CBC:
+            out, prev = [], self.iv
+            for i in range(0, len(data), 16):
+                blk = data[i:i+16]
+                if enc:
+                    x = bytes(a ^ b for a, b in zip(blk, prev))
+                    prev = self.core.encrypt_block(x); out.append(prev)
+                else:
+                    dec = self.core.decrypt_block(blk)
+                    out.append(bytes(a ^ b for a, b in zip(dec, prev))); prev = blk
+            return b''.join(out)
+        if mode == _AESShim.MODE_CTR:
+            # stateful: callers may decrypt in chunks / discard a partial block first
+            if getattr(self, '_ctr_counter', None) is None:
+                if self.initial_value is not None:
+                    self._ctr_counter = int.from_bytes(self.nonce + (self.initial_value.to_bytes(16-len(self.nonce), 'big') if isinstance(self.initial_value, int) else self.initial_value), 'big')
+                else:
+                    self._ctr_counter = int.from_bytes((self.nonce + b'\x00'*(16-len(self.nonce))), 'big')
+                self._ctr_ks = b''
+            out = bytearray()
+            for b in data:
+                if not self._ctr_ks:
+                    self._ctr_ks = self.core.encrypt_block(self._ctr_counter.to_bytes(16, 'big'))
+                    self._ctr_counter = (self._ctr_counter + 1) & ((1 << 128) - 1)
+                out.append(b ^ self._ctr_ks[0]); self._ctr_ks = self._ctr_ks[1:]
+            return bytes(out)
+        if mode == _AESShim.MODE_CFB:
+            out, prev = [], self.iv
+            for i in range(0, len(data), 16):
+                ks = self.core.encrypt_block(prev)
+                blk = data[i:i+16]
+                res = bytes(a ^ b for a, b in zip(blk, ks))
+                out.append(res)
+                prev = res if enc else blk
+                if len(prev) < 16:
+                    prev = prev + ks[len(prev):]
+            return b''.join(out)
+        raise ValueError('unsupported AES mode %s' % mode)
+
+class _AESShim:
+    MODE_ECB = 1; MODE_CBC = 2; MODE_CFB = 3; MODE_OFB = 5; MODE_CTR = 6
+    block_size = 16
+    @staticmethod
+    def new(key, mode, iv=None, **kw):
+        if isinstance(key, str):
+            key = key.encode()
+        return _AESCipher(key, mode, iv=iv if iv is not None else kw.get('IV'), nonce=kw.get('nonce'), initial_value=kw.get('initial_value'))
 try:
     from Crypto.Cipher import AES
     from Crypto.Util import Counter
-except ImportError:
-    AES = None
+except Exception:
+    AES = _AESShim
     Counter = None
 
 try:

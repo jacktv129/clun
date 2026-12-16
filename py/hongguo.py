@@ -57,7 +57,7 @@ if Cipher is not None:
 elif CryptoAES is not None:
  AES_BACKEND = "pycryptodome"
 else:
- AES_BACKEND = "none"
+ AES_BACKEND = "pure"  # 内置 _PureAES128 兜底，见下方 _aes_* 入口
 
 class _PureAES128:
  """纯 Python AES-128，供无 pycryptodome/cryptography 的壳使用。"""
@@ -7740,16 +7740,26 @@ class Spider(_BaseSpider):
    pass
   # 设备注册：优先复用已持久化的注册态，缺失/失效则向服务端申请新的
   # device_id/install_id/cdid（本地随机号码服务端不认，取流会回空体 -> 502）。
+  # 设备注册最坏要等 25+2*20 秒，同步做会卡住 init、分类出不来；
+  # 放后台线程，分类/列表先返回，取流时再用注册好的身份。
+  def _register_bg():
+   try:
+    state = _hg_register_ensure()
+    if state.get("ok"):
+     self.device_id = str(state.get("device_id") or self.device_id)
+     self.install_id = str(state.get("install_id") or self.install_id)
+     self.cdid = str(state.get("cdid") or self.cdid)
+     _HG_APP_DEVICE["device_id"] = self.device_id
+     _HG_APP_DEVICE["install_id"] = self.install_id
+     _HG_APP_DEVICE["cdid"] = getattr(self, "cdid", "")
+    else:
+     print("hg 设备注册失败: %s" % str(state.get("error") or "")[:100])
+   except Exception as error:
+    print("hg 设备注册异常: %s" % error)
   try:
-   state = _hg_register_ensure()
-   if state.get("ok"):
-    self.device_id = str(state.get("device_id") or self.device_id)
-    self.install_id = str(state.get("install_id") or self.install_id)
-    self.cdid = str(state.get("cdid") or self.cdid)
-   else:
-    print("hg 设备注册失败: %s" % str(state.get("error") or "")[:100])
-  except Exception as error:
-   print("hg 设备注册异常: %s" % error)
+   threading.Thread(target=_register_bg, daemon=True).start()
+  except Exception:
+   _register_bg()
   # App 真实接口（video_detail 等）需要设备号 + 签名，这里登记当前实例的设备对。
   try:
    _HG_APP_DEVICE["device_id"] = self.device_id
@@ -7784,7 +7794,7 @@ class Spider(_BaseSpider):
   filter_dict = {"drama": groups, "all": groups}
   home_list = []
   try:
-   data = _data(SITE + "/")
+   data = _data(SITE + "/", timeout=8, attempts=1)
    page = (data.get("loaderData") or {}).get("page") or {}
    seen = set()
    for sec in (page.get("homeSections") or []):
