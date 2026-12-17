@@ -4,7 +4,7 @@
       "key": "py_douban",
       "name": "豆瓣[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/douban.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/douban.py",
       "changeable": 0,
       "searchable": 0,
       "filterable": 0
@@ -13,13 +13,13 @@
       "key": "py_yangshipin",
       "name": "直播[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/yangshipin.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/yangshipin.py"
     },
     {
       "key": "py_shortfilm",
       "name": "短剧[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/shortfilm.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/shortfilm.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -29,7 +29,7 @@
       "key": "py_maple",
       "name": "枫叶[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/maple.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/maple.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -39,7 +39,7 @@
       "key": "py_juzong",
       "name": "剧踪[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/juzong.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/juzong.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -48,7 +48,7 @@
       "key": "py_hongguo",
       "name": "红果[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/hongguo.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/hongguo.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -57,7 +57,7 @@
       "key": "py_guazi",
       "name": "瓜子[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/guazi.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/guazi.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -67,7 +67,7 @@
       "key": "py_pianku4k",
       "name": "片库[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/pianku4k.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/pianku4k.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -76,7 +76,7 @@
       "key": "py_huavod",
       "name": "华视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/huavod.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/huavod.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -85,7 +85,7 @@
       "key": "py_Asyouwish",
       "name": "如意[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/ruyishipin.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/ruyishipin.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -94,25 +94,25 @@
       "key": "py_8kvod",
       "name": "酷客[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/8kvod.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/8kvod.py"
     },
     {
       "key": "py_pufferfish",
       "name": "河豚[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/pufferfish.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/pufferfish.py"
     },
     {
       "key": "py_ppnix",
       "name": "PPnix[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/ppnix.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/ppnix.py"
     },
     {
       "key": "py_libvio",
       "name": "LIBVIO[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/libvio.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/libvio.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -121,7 +121,7 @@
       "key": "py_wbbb",
       "name": "歪比巴卜[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/wbbb.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/wbbb.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -130,7 +130,7 @@
       "key": "py_kkys",
       "name": "可可追剧[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/kkys.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/kkys.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -139,7 +139,7 @@
       "key": "py_bubuzhuiju",
       "name": "布布追剧[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/bubuzhuiju.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/bubuzhuiju.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -148,7 +148,7 @@
       "key": "py_dsystv",
       "name": "袋鼠影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/dsystv.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/dsystv.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -160,7 +160,7 @@
       "key": "py_ysttv",
       "name": "影视天堂[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/ysttv.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/ysttv.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1,
@@ -174,7 +174,7 @@
       "key": "py_xlys",
       "name": "雪落影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/xlys.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/xlys.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -187,7 +187,7 @@
       "key": "py_shanzha",
       "name": "山楂影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/shanzha.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/shanzha.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -197,7 +197,7 @@
       "key": "py_qiyoudy",
       "name": "奇优影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/qiyoudy.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/qiyoudy.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1
@@ -206,7 +206,7 @@
       "key": "py_dantatv",
       "name": "蛋挞影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/dantatv.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/dantatv.py",
       "searchable": 1,
       "quickSearch": 0
     },
@@ -214,7 +214,7 @@
       "key": "py_yangguang",
       "name": "阳光影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/yangguang.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/yangguang.py",
       "searchable": 0,
       "quickSearch": 0
     },
@@ -222,7 +222,7 @@
       "key": "py_saohuo",
       "name": "骚火影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/saohuo.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/saohuo.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -232,7 +232,7 @@
       "key": "py_duoduo",
       "name": "多多影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/duoduo.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/duoduo.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1
@@ -241,7 +241,7 @@
       "key": "py_oule",
       "name": "欧乐影院[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/oule.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/oule.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1
@@ -250,7 +250,7 @@
       "key": "py_juok3",
       "name": "剧OK[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/juok3.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/juok3.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1
@@ -263,25 +263,25 @@
       "key": "荐片",
       "name": "荐片[js]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/荐片.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/荐片.js"
     },
     {
       "key": "金牌影院",
       "name": "金牌[js]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/金牌影视.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/金牌影视.js"
     },
     {
       "key": "apple",
       "name": "apple[js]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/apple.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/apple.js"
     },
     {
       "key": "聚合短剧",
       "name": "聚合短剧[js]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/聚合短剧.js",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/聚合短剧.js",
       "style": {
         "type": "rect",
         "ratio": 1.33
@@ -296,7 +296,7 @@
       "key": "py_fqdm",
       "name": "番茄动漫[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/fqdm.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/fqdm.py",
       "playerType": 2
     },
     {
@@ -307,7 +307,7 @@
       "key": "py_高清电影",
       "name": "高清电影[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/高清电影.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/高清电影.py"
     },
     {
       "key": "py_金牌影院",
@@ -316,7 +316,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/goldmedal.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/goldmedal.py",
       "order_num": 5,
       "ext": ""
     },
@@ -324,7 +324,7 @@
       "key": "py_粤漫动漫",
       "name": "粤漫动漫[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/粤漫.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/粤漫.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -335,7 +335,7 @@
       "key": "py_jieyingshi",
       "name": "界影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/jieyingshi.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/jieyingshi.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
@@ -345,7 +345,7 @@
       "key": "py_aigua",
       "name": "爱瓜TV[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/aigua.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/aigua.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -356,7 +356,7 @@
       "key": "py_guowaiju",
       "name": "国外剧情[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/guowaiju.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/guowaiju.py",
       "quickSearch": 1,
       "searchable": 1,
       "filterable": 1
@@ -365,7 +365,7 @@
       "key": "py_偷乐",
       "name": "偷乐短剧[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/偷乐短剧.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/偷乐短剧.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
@@ -376,7 +376,7 @@
       "key": "py_云端",
       "name": "云端影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/云端影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/云端影视.py",
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
@@ -385,7 +385,7 @@
       "key": "py_云速",
       "name": "云速影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/云速影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/云速影视.py",
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
@@ -394,7 +394,7 @@
       "key": "py_农牧",
       "name": "农牧影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/农民影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/农民影视.py",
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
@@ -403,7 +403,7 @@
       "key": "py_文才",
       "name": "文才影视[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/文才影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/文才影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -415,7 +415,7 @@
       "key": "py_4KAV",
       "name": "4KAV[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/4KAV.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/4KAV.py",
       "quickSearch": 1,
       "searchable": 1,
       "filterable": 1
@@ -429,84 +429,84 @@
       "name": "飞快影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/飞快.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/飞快.json"
     },
     {
       "key": "熊猫影视",
       "name": "熊猫影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/熊猫.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/熊猫.json"
     },
     {
       "key": "秀儿影院",
       "name": "秀儿影院",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/秀儿.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/秀儿.json"
     },
     {
       "key": "毒舌影视",
       "name": "毒舌影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/毒舌.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/毒舌.json"
     },
     {
       "key": "星辰影院",
       "name": "星辰影院",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/星辰.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/星辰.json"
     },
     {
       "key": "全网看",
       "name": "全网看",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/全网看.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/全网看.json"
     },
     {
       "key": "喝茶影视",
       "name": "喝茶影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/喝茶.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/喝茶.json"
     },
     {
       "key": "瓜籽影院",
       "name": "瓜籽影院",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/瓜籽.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/瓜籽.json"
     },
     {
       "key": "布卡影视",
       "name": "布卡影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/布卡.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/布卡.json"
     },
     {
       "key": "一帆影视",
       "name": "一帆影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/一帆.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/一帆.json"
     },
     {
       "key": "欧乐影视",
       "name": "欧乐影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/欧乐.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/欧乐.json"
     },
     {
       "key": "奇迹",
       "name": "奇迹影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/奇迹.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/奇迹.json"
     },
     {
       "key": "5",
@@ -660,15 +660,15 @@
       "key": "py_YYMP3",
       "name": "YYMP3[py]",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/yymp3.py"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/yymp3.py"
     },
     {
       "key": "直播转点播",
       "name": "电视┃直播",
       "type": 3,
       "searchable": 0,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/lib/live2vod.js",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/lib/feimaolive.json"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/lib/live2vod.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/lib/feimaolive.json"
     },
     {
       "key": "7",
@@ -678,7 +678,7 @@
       "key": "py_mifun",
       "name": "MiFun｜动漫",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/mifun.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/mifun.py",
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
@@ -687,7 +687,7 @@
       "key": "py_yinhuaone",
       "name": "樱花｜动漫",
       "type": 3,
-      "api": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/py/yinhuaone.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/py/yinhuaone.py",
       "quickSearch": 1,
       "filterable": 1
     },
@@ -700,33 +700,33 @@
       "name": "小镇影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/小镇.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/小镇.json"
     },
     {
       "key": "狐狸君",
       "name": "狐狸君",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/狐狸君.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/狐狸君.json"
     },
     {
       "key": "大白鲨",
       "name": "大白鲨",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/大白鲨.json"
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/js/s/大白鲨.json"
     }
   ],
   "lives": [
     {
       "name": "cluntop",
       "type": 0,
-      "url": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/lib/iptv.m3u"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/lib/iptv.m3u"
     },
     {
       "name": "cluntop_test",
       "type": 0,
-      "url": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/lib/iptv_test.m3u"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/lib/iptv_test.m3u"
     },
     {
       "name": "歌手直播",
@@ -1179,5 +1179,5 @@
       }
     }
   ],
-  "spider": "https://ghfast.top/https://raw.githubusercontent.com/jacktv129/clun/main/jar/xs.jar"
+  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/jacktv129/clun/main/jar/xs.jar"
 }
